@@ -39,8 +39,47 @@ const info = [
 ];
 
 import { motion } from 'framer-motion';
+import axios from 'axios';
 
 const Contact = () => {
+
+  const [formData, setFormData] = useState({
+    firstname: '',
+    lastname: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: '',
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSelectChange = (value) => {
+    setFormData({
+      ...formData,
+      service: value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post('http://localhost:5000/send-email', formData);
+      if (response.status === 200) {
+        alert('Email sent successfully');
+      }
+    } catch (error) {
+      alert('Failed to send email');
+      console.error(error);
+    }
+  };
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -51,7 +90,7 @@ const Contact = () => {
         <div className='flex flex-col xl:flex-row gap-[30px]'>
           {/* Form */}
           <div className='xl:w-[54%] order-2 xl:order-none'>
-            <form className='flex flex-col gap-6 p-10 bg-[#27272C] rounded-xl'>
+            <form onSubmit={handleSubmit} className='flex flex-col gap-6 p-10 bg-[#27272C] rounded-xl'>
               <h3 className='text-4xl text-accent'>Let's Work Together</h3>
               <p className='text-white/60'>
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi, alias.
@@ -62,25 +101,33 @@ const Contact = () => {
                   type='text'
                   name='firstname'
                   placeholder='Firstname...'
+                  value= {formData.firstname}
+                  onChange= {handleChange}
                 />
                 <Input
                   type='text'
                   name='lastname'
                   placeholder='Lastname...'
+                  value= {formData.lastname}
+                  onChange= {handleChange}
                 />
                 <Input
                   type='email'
                   name='email'
                   placeholder='Email Address...'
+                  value= {formData.email}
+                  onChange= {handleChange}
                 />
                 <Input
                   type='text'
                   name='phone'
                   placeholder='Phone Number...'
+                  value= {formData.phone}
+                  onChange= {handleChange}
                 />
               </div>
               {/* Select */}
-              <Select>
+              <Select onValueChange={handleSelectChange}>
                 <SelectTrigger className='w-full'>
                   <SelectValue placeholder='Select a Service' />
                 </SelectTrigger>
@@ -98,6 +145,8 @@ const Contact = () => {
                 className='h-[200px]'
                 name='message'
                 placeholder='Type your message here.'
+                value= {formData.message}
+                onChange= {handleChange}
               />
               {/* button */}
               <Button type='submit' size='md' className='max-w-40'>
