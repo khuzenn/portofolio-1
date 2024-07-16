@@ -28,7 +28,7 @@ const projects = [
       {name: "CSS 3"},
       {name: "Javascript"},
     ],
-    image: '/assets/work/tornado-pt.png',
+    image: '/assets/work/tornadov2.png',
     live: 'https://tornadoprinting.com/',
     github: 'https://github.com/akiramenaide/tornado-backoffice.git',
   },
