@@ -10,7 +10,7 @@ const stats = [
     },
     {
         num: 7,
-        text: "Project comleted"
+        text: "Project completed"
     },
     {
         num: 8,
