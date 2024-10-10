@@ -80,7 +80,6 @@ const projects = [
     description: "A dental clinic website that records the dental treatment history of patients.",
     stack: [
       {name: "PHP"},
-      {name: "CSS 3"},
       {name: "Bootstrap"},
       {name: "Codeigniter 3"},
       {name: "Javascript"},
