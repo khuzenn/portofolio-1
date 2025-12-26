@@ -88,6 +88,21 @@ const projects = [
     live: '',
     github: 'https://github.com/khuzenn/Dental-Clinic.git',
   },
+  {
+    num: '06',
+    category: "Fullstack",
+    title: "Project 6",
+    description: "A dental clinic website that records the dental treatment history of patients.",
+    stack: [
+      {name: "PHP"},
+      {name: "Bootstrap"},
+      {name: "Codeigniter 3"},
+      {name: "Javascript"},
+    ],
+    image: '/assets/work/project-dental.png',
+    live: '',
+    github: 'https://github.com/khuzenn/Dental-Clinic.git',
+  },
 ];
 
 const Work = () => {
