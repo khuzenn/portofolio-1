@@ -11,8 +11,8 @@ app.use(cors());
 
 // Initialize Mailgun
 const mg = mailgun({
-  apiKey: '9af9f8850a0f37a82c2d04c7f05db162-6fafb9bf-ef5da965',
-  domain: 'sandboxf3e458bba3904a73a29168222dcde2f3.mailgun.org',
+  apiKey: '',
+  domain: '',
 });
 
 app.post('/send-email', (req, res) => {
